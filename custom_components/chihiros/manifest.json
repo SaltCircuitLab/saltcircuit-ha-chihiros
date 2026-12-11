@@ -1,0 +1,26 @@
+{
+  "domain": "chihiros",
+  "name": "Chihiros Dosierpumpe (inoffiziell)",
+  "bluetooth": [
+    {
+      "local_name": "DYDOSE*",
+      "connectable": true
+    }
+  ],
+  "codeowners": [
+    "@SyfKoJin"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/SyfKoJin/saltcircuit-ha-chihiros",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/SyfKoJin/saltcircuit-ha-chihiros/issues",
+  "loggers": [
+    "custom_components.chihiros"
+  ],
+  "requirements": [],
+  "version": "0.1.0"
+}

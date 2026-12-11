@@ -1,0 +1,38 @@
+# Protokoll der Chihiros-Dosierpumpe (DYDOSE, Bluetooth LE)
+
+Quelle: das Reverse-Engineering im Community-Projekt `TheMicDiet/chihiros-led-control` (MIT) und dessen Mitschnitte der Chihiros-App. **Nicht** an einer echten Pumpe von diesem Projekt gemessen. Der Code hier ist eigenständig geschrieben.
+
+## Verbindung
+
+- Nordic UART Service: Schreiben auf `6e400002-b5a3-f393-e0a9-e50e24dcca9e`, Antworten als Notification auf `6e400003-...`. Ältere Module (HM-10) nutzen eine Kennung `0000ffe1-...` für beides.
+- Es ist nur eine Verbindung gleichzeitig möglich. Deshalb verbindet die Integration kurz und trennt sofort wieder.
+
+## Frame (App → Pumpe)
+
+`Befehl | 01 | Länge | Nr hoch | Nr tief | Modus | Parameter... | Prüfbyte`
+
+- Länge = Anzahl Parameter + 5.
+- Prüfbyte = XOR aller Bytes ab dem zweiten (Byte 1) bis vor das Prüfbyte.
+- Die Nachrichtennummer (zwei Bytes) überspringt den Wert `0x5A`.
+
+## Abfragen (nur lesend)
+
+| Abfrage | Befehl | Modus | Parameter |
+|---|---|---|---|
+| Geräteinfo | `0x5A` | 4 | `01` |
+| Gesamtmenge je Kanal | `0xA5` | 4 | `04` |
+| Menge heute je Kanal | `0xA5` | 4 | `05` |
+
+Die App-Verbindung beginnt zusätzlich mit einem Befehl, der die Uhrzeit setzt (Befehl `0x5A`, Modus 9). Den sendet diese Integration bewusst nicht.
+
+## Antwort (Pumpe → App)
+
+`5B 01 0A | Nr hoch | Nr tief | Art | 4 × 16 Bit (hoch, tief) | Prüfbyte` (15 Byte)
+
+- Art `0x1E`: Gesamtmenge, `0x22`: Menge heute.
+- Je Kanal ein Wert in 0,1 ml (Hex `02 B2` = 690 = 69,0 ml).
+
+## Offen
+
+- Der Mitschnitt der Tagesmenge enthält für Kanal 3 und 4 auffällige Werte. Bei den Gerätemodellen DYDOSE scheint das Prüfbyte der Tagesantwort nur die Bytes 1 bis 10 zu decken. Die Integration prüft das Prüfbyte der Antworten deshalb nicht und zeigt die Tageswerte aller vier Kanäle an. Ob das an einer echten Pumpe stimmt, ist noch zu prüfen (Rohantworten mit `tools/probe.py` oder im Debug-Log).
+- Ob die Pumpe ohne vorherigen Zeitbefehl antwortet, ist ungeprüft.

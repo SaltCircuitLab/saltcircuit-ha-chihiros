@@ -1,0 +1,36 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Chihiros-Dosierpumpe hinzufügen",
+        "description": "Per Bluetooth gefundene Pumpen, zugeordnet über die Bluetooth-Adresse.",
+        "data": {
+          "address": "Gerät",
+          "name": "Name des Geräts"
+        }
+      },
+      "confirm": {
+        "title": "Chihiros-Dosierpumpe hinzufügen",
+        "description": "{name} wurde per Bluetooth gefunden.",
+        "data": {
+          "name": "Name des Geräts"
+        }
+      }
+    },
+    "abort": {
+      "no_devices_found": "Keine neue Chihiros-Dosierpumpe per Bluetooth gefunden. Prüfen: Pumpe hat Strom, ist in Reichweite eines Adapters oder BLE-Proxys und nicht mit der Chihiros-App verbunden.",
+      "already_configured": "Diese Pumpe ist schon eingerichtet."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Kanal {channel} heute"
+      },
+      "total": {
+        "name": "Kanal {channel} gesamt"
+      }
+    }
+  }
+}

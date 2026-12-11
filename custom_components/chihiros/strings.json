@@ -1,0 +1,36 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add Chihiros dosing pump",
+        "description": "Pumps found over Bluetooth, matched by Bluetooth address.",
+        "data": {
+          "address": "Device",
+          "name": "Device name"
+        }
+      },
+      "confirm": {
+        "title": "Add Chihiros dosing pump",
+        "description": "{name} was found over Bluetooth.",
+        "data": {
+          "name": "Device name"
+        }
+      }
+    },
+    "abort": {
+      "no_devices_found": "No new Chihiros dosing pump found over Bluetooth. Check that it is powered, in range of an adapter or Bluetooth proxy, and not connected to the Chihiros app.",
+      "already_configured": "This pump is already set up."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Channel {channel} today"
+      },
+      "total": {
+        "name": "Channel {channel} total"
+      }
+    }
+  }
+}
