@@ -10,6 +10,7 @@ from homeassistant.const import SIGNAL_STRENGTH_DECIBELS_MILLIWATT, EntityCatego
 from homeassistant.util import dt as dt_util
 
 from .entity import ChihirosEntity
+from .protocol import MODES
 
 KINDS = ("today", "total")
 
@@ -32,6 +33,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
         [
             *(ChihirosCounterSensor(coordinator, kind, channel) for channel in channels for kind in KINDS),
             *(ChihirosDaysLeftSensor(coordinator, channel) for channel in channels),
+            *(ChihirosModeSensor(coordinator, channel) for channel in channels if coordinator.can_dose),
             ChihirosSignalSensor(coordinator),
             ChihirosLastContactSensor(coordinator),
         ]
@@ -79,6 +81,26 @@ class ChihirosDaysLeftSensor(ChihirosEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict:
         return {"verbrauch_pro_tag_ml": self.coordinator.tracker.daily_average(self._index, dt_util.now().date())}
+
+
+class ChihirosModeSensor(ChihirosEntity, SensorEntity):
+    """Betriebsart des Kanals laut Statusmeldung der Pumpe (nur DYDOSE, nur lesend)."""
+
+    _attr_translation_key = "mode"
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = list(MODES.values())
+
+    def __init__(self, coordinator, channel: int) -> None:
+        super().__init__(coordinator, f"mode_{channel}")
+        self._index = channel - 1
+        self._attr_translation_placeholders = {"channel": str(channel)}
+
+    @property
+    def native_value(self) -> str | None:
+        data = self.coordinator.data
+        if data is None or data.modes is None:
+            return None
+        return data.modes[self._index]
 
 
 class ChihirosSignalSensor(ChihirosEntity, SensorEntity):

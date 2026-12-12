@@ -41,6 +41,7 @@ class PumpData:
     totals_ml: tuple[float, ...] | None
     today_ml: tuple[float, ...] | None
     firmware: str | None = None
+    modes: tuple[str | None, ...] | None = None
 
 
 def _find_chars(client: BleakClient):
@@ -72,9 +73,19 @@ async def read_counters(device: BLEDevice, name: str, channels: int = pr.CHANNEL
     """Verbindet, fragt Gesamt- und Tagesmenge ab und trennt wieder."""
     replies: dict[int, asyncio.Event] = {pr.KIND_TOTALS: asyncio.Event(), pr.KIND_TODAY: asyncio.Event()}
     values: dict[int, tuple[float, ...]] = {}
+    snapshot = pr.SnapshotAssembler()
+    modes: list[tuple[str | None, ...]] = []
 
     def on_data(_char, data: bytearray) -> None:
         _LOGGER.debug("%s: Antwort %s", name, bytes(data).hex())
+        frame = snapshot.feed(data)
+        if frame is not None:
+            _LOGGER.debug("%s: Statusmeldung %s", name, frame.hex())
+            if channels == pr.CHANNELS:  # Aufbau nur für die DYDOSE belegt
+                parsed_modes = pr.parse_modes(frame)
+                if parsed_modes is not None:
+                    modes.append(parsed_modes)
+            return
         parsed = pr.parse_notification(data, channels)
         if parsed is not None:
             values[parsed.kind] = parsed.ml
@@ -121,7 +132,9 @@ async def read_counters(device: BLEDevice, name: str, channels: int = pr.CHANNEL
 
     if not values:
         raise ReadError("Die Pumpe hat nicht geantwortet")
-    return PumpData(values.get(pr.KIND_TOTALS), values.get(pr.KIND_TODAY), firmware)
+    return PumpData(
+        values.get(pr.KIND_TOTALS), values.get(pr.KIND_TODAY), firmware, modes[-1] if modes else None
+    )
 
 
 VERIFY_TRIES = 3

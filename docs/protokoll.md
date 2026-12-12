@@ -36,6 +36,10 @@ Befehl `0xA5`, Modus `0x1B`, Parameter `Kanal (0-3) | 0 | 2 | Menge hoch | Menge
 - Art `0x1E`: Gesamtmenge, `0x22`: Menge heute.
 - Je Kanal ein Wert in 0,1 ml (Hex `02 B2` = 690 = 69,0 ml).
 
+## Statusmeldung (nur DYDOSE, seit 0.5.0)
+
+Auf die Geräteinfo (`0x5A`, Modus 4, `01`) antwortet die DYDOSE laut Community-Projekt mit einer 50-Byte-Meldung (`5B` ... Byte 5 = `0xFE`, Längenbyte `0x30`). An den Byte-Offsets 9, 18, 27 und 36 steht die Betriebsart je Kanal in der Reihenfolge der Firmware: 0 einmalig, 1 automatisch, 2 Timer, 3 frei, 4 inaktiv. Uhrzeiten und Mengen des Plans stehen darin nicht. Kommt die Meldung in mehreren Notifications, setzt die Integration sie zusammen. Ungeprüft an einer echten Pumpe dieses Projekts.
+
 ## Offen
 
 - Der Mitschnitt der Tagesmenge enthält für Kanal 3 und 4 auffällige Werte. Bei den Gerätemodellen DYDOSE scheint das Prüfbyte der Tagesantwort nur die Bytes 1 bis 10 zu decken. Die Integration prüft das Prüfbyte der Antworten deshalb nicht und zeigt die Tageswerte aller vier Kanäle an. Ob das an einer echten Pumpe stimmt, ist noch zu prüfen (Rohantworten mit `tools/probe.py` oder im Debug-Log).

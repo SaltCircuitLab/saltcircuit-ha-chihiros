@@ -39,6 +39,16 @@
       },
       "last_contact": {
         "name": "Letzter Kontakt"
+      },
+      "mode": {
+        "name": "Kanal {channel} Betriebsart",
+        "state": {
+          "single": "Einmalig",
+          "auto": "Automatisch (24 h)",
+          "timer": "Timer",
+          "free": "Frei",
+          "inactive": "Inaktiv"
+        }
       }
     },
     "number": {

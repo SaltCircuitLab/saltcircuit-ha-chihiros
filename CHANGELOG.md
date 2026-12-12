@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.5.0
+- Neu, nur lesend: Sensor „Kanal N Betriebsart“ je Kanal der DYDOSE (Einmalig, Automatisch, Timer, Frei, Inaktiv), gelesen aus der Statusmeldung der Pumpe.
+- Zeiten und Mengen des Dosierplans liest die Pumpe laut Protokoll nicht aus; sie sind weiter nur in der Chihiros-App sichtbar.
+- Die Mate (2 Kanäle) bekommt den Sensor nicht, ihr Aufbau der Statusmeldung ist nicht belegt.
+- Ungeprüft an echter Hardware: bleibt die Betriebsart „unbekannt“, steht die Rohmeldung im Debug-Log („Statusmeldung …“).
+
 ## 0.4.0
 - Die Integration heißt jetzt „Chihiros (inoffiziell)“; bisher werden nur Dosierpumpen unterstützt.
 - Manuelles Dosieren für die DYDOSE (4 Kanäle): Menge eintragen und den Knopf zweimal drücken. Die Mate bleibt nur lesend.

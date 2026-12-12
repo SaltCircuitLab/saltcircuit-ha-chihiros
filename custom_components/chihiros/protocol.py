@@ -2,6 +2,7 @@
 
 Lesende Abfragen und als einziger schreibender Befehl die Handdosierung. Es gibt bewusst keinen
 Befehl, der Zeitpläne schreibt, kalibriert, Zähler zurücksetzt oder die Uhrzeit setzt.
+Ab 0.5.0 wird zusätzlich die Statusmeldung der DYDOSE gelesen (Betriebsart je Kanal).
 """
 from __future__ import annotations
 
@@ -29,6 +30,11 @@ DOSE_MAX_ML = 100.0  # feste Obergrenze dieser Integration, unabhängig von der 
 NOTIFY_HEADER = 0x5B
 KIND_TOTALS = 0x1E
 KIND_TODAY = 0x22
+KIND_SNAPSHOT = 0xFE  # 50-Byte-Statusmeldung auf die Geräteinfo (nur DYDOSE, Firmware 07.25.18 belegt)
+SNAPSHOT_LENGTH = 50
+# Betriebsart je Kanal in der Statusmeldung, Reihenfolge der Firmware (Byte-Offsets 9, 18, 27, 36)
+MODE_OFFSETS = (9, 18, 27, 36)
+MODES = {0: "single", 1: "auto", 2: "timer", 3: "free", 4: "inactive"}
 
 _RESERVED = 0x5A  # darf nicht als Zählerbyte vorkommen
 
@@ -105,3 +111,40 @@ def parse_notification(data: bytes | bytearray, channels: int = CHANNELS) -> Cou
         round(((data[6 + 2 * i] << 8) | data[7 + 2 * i]) / 10, 1) for i in range(channels)
     )
     return Counters(data[5], values)
+
+
+class SnapshotAssembler:
+    """Setzt die 50-Byte-Statusmeldung zusammen, falls sie in mehreren Notifications ankommt."""
+
+    def __init__(self) -> None:
+        self._buffer = bytearray()
+
+    def feed(self, data: bytes | bytearray) -> bytes | None:
+        """Gibt die fertige Meldung zurück, sobald sie vollständig ist, sonst None."""
+        if not self._buffer:
+            if len(data) < 6 or data[0] != NOTIFY_HEADER or data[5] != KIND_SNAPSHOT:
+                return None
+            self._buffer.extend(data)
+        else:
+            if len(data) >= 6 and data[0] == NOTIFY_HEADER and data[5] in (KIND_TOTALS, KIND_TODAY):
+                self._buffer.clear()  # unvollständige Meldung verwerfen, Zählerantwort nicht verschlucken
+                return None
+            self._buffer.extend(data)
+        if len(self._buffer) < SNAPSHOT_LENGTH:
+            return None
+        frame = bytes(self._buffer[:SNAPSHOT_LENGTH])
+        self._buffer.clear()
+        return frame
+
+    def reset(self) -> None:
+        self._buffer.clear()
+
+
+def parse_modes(frame: bytes | bytearray) -> tuple[str | None, ...] | None:
+    """Betriebsart je Kanal (single, auto, timer, free, inactive) aus der Statusmeldung.
+
+    Unbekannte Werte ergeben None für den Kanal. Gibt None zurück, wenn die Meldung nicht passt.
+    """
+    if len(frame) < SNAPSHOT_LENGTH or frame[0] != NOTIFY_HEADER or frame[5] != KIND_SNAPSHOT:
+        return None
+    return tuple(MODES.get(frame[offset]) for offset in MODE_OFFSETS)

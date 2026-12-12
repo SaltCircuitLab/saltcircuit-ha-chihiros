@@ -39,6 +39,16 @@
       },
       "last_contact": {
         "name": "Last contact"
+      },
+      "mode": {
+        "name": "Channel {channel} mode",
+        "state": {
+          "single": "Single",
+          "auto": "Automatic (24 h)",
+          "timer": "Timer",
+          "free": "Free",
+          "inactive": "Inactive"
+        }
       }
     },
     "number": {

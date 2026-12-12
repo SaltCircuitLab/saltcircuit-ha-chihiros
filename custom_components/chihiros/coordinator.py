@@ -116,7 +116,12 @@ class ChihirosCoordinator(DataUpdateCoordinator[PumpData]):
         for channel, total in enumerate(totals[: self.channels]):
             self.tracker.update(channel, total, today)
         self._store.async_delay_save(self._data_to_save, 1)
-        self.async_set_updated_data(PumpData(totals, self.data.today_ml if self.data else None, self.firmware))
+        self.async_set_updated_data(PumpData(
+                totals,
+                self.data.today_ml if self.data else None,
+                self.firmware,
+                self.data.modes if self.data else None,
+            ))
         await self.async_request_refresh()
 
     @callback
