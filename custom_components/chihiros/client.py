@@ -28,6 +28,14 @@ class ReadError(Exception):
     """Pumpe nicht erreichbar oder ohne brauchbare Antwort."""
 
 
+class DoseError(Exception):
+    """Dosierung nicht gesendet (sent=False) oder gesendet, aber nicht bestätigt (sent=True)."""
+
+    def __init__(self, message: str, sent: bool) -> None:
+        super().__init__(message)
+        self.sent = sent
+
+
 @dataclass(frozen=True)
 class PumpData:
     totals_ml: tuple[float, ...] | None
@@ -114,3 +122,74 @@ async def read_counters(device: BLEDevice, name: str, channels: int = pr.CHANNEL
     if not values:
         raise ReadError("Die Pumpe hat nicht geantwortet")
     return PumpData(values.get(pr.KIND_TOTALS), values.get(pr.KIND_TODAY), firmware)
+
+
+VERIFY_TRIES = 3
+
+
+async def dose(device: BLEDevice, name: str, channel: int, ml: float) -> tuple[float, ...]:
+    """Dosiert genau einmal und prüft den Gesamtzähler. Gibt die neuen Gesamtstände zurück.
+
+    Der Dosierbefehl wird nie wiederholt: Nach einem Funkfehler ist offen, ob die Pumpe
+    ihn angenommen hat, und eine Wiederholung könnte doppelt dosieren.
+    """
+    replies = asyncio.Event()
+    totals: list[tuple[float, ...]] = []
+
+    def on_data(_char, data: bytearray) -> None:
+        _LOGGER.debug("%s: Antwort %s", name, bytes(data).hex())
+        parsed = pr.parse_notification(data)
+        if parsed is not None and parsed.kind == pr.KIND_TOTALS:
+            totals.append(parsed.ml)
+            replies.set()
+
+    try:
+        client = await establish_connection(
+            BleakClientWithServiceCache, device, name, max_attempts=3
+        )
+    except (BleakError, TimeoutError) as err:
+        raise DoseError(f"Verbindung fehlgeschlagen: {err}", sent=False) from err
+
+    sent = False
+    try:
+        write, notify = _find_chars(client)
+        await client.start_notify(notify, on_data)
+        use_response = "write" in write.properties
+        msg_id = (0, 0)
+
+        async def send(build) -> None:
+            nonlocal msg_id
+            msg_id = pr.next_msg_id(msg_id)
+            frame = build(msg_id)
+            _LOGGER.debug("%s: Sende %s", name, frame.hex())
+            await client.write_gatt_char(write, frame, response=use_response)
+
+        async def read_totals() -> tuple[float, ...] | None:
+            replies.clear()
+            await send(pr.query_totals)
+            try:
+                await asyncio.wait_for(replies.wait(), REPLY_WAIT)
+            except TimeoutError:
+                return None
+            return totals[-1]
+
+        await send(pr.query_info)
+        await asyncio.sleep(INFO_WAIT)
+        before = await read_totals()
+        if before is None:
+            raise DoseError("Kein Zählerstand vor der Dosis, es wurde nichts gesendet", sent=False)
+        sent = True  # ab hier gilt die Dosis als möglicherweise ausgeführt
+        await send(lambda current: pr.manual_dose(current, channel, ml))
+        for _ in range(VERIFY_TRIES):
+            await asyncio.sleep(INFO_WAIT)
+            after = await read_totals()
+            if after is not None and after[channel] - before[channel] >= ml - 0.05:
+                return after
+        raise DoseError("Der Gesamtzähler ist nicht um die Dosis gestiegen", sent=True)
+    except (BleakError, TimeoutError, ReadError) as err:
+        raise DoseError(f"Bluetooth-Fehler: {err}", sent=sent) from err
+    finally:
+        try:
+            await client.disconnect()
+        except (BleakError, TimeoutError):
+            pass

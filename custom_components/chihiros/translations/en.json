@@ -3,7 +3,7 @@
     "flow_title": "{name}",
     "step": {
       "user": {
-        "title": "Add Chihiros dosing pump",
+        "title": "Add Chihiros device",
         "description": "Pumps found over Bluetooth, matched by Bluetooth address.",
         "data": {
           "address": "Device",
@@ -11,7 +11,7 @@
         }
       },
       "confirm": {
-        "title": "Add Chihiros dosing pump",
+        "title": "Add Chihiros device",
         "description": "{name} was found over Bluetooth.",
         "data": {
           "name": "Device name"
@@ -44,6 +44,17 @@
     "number": {
       "remaining": {
         "name": "Channel {channel} remaining"
+      },
+      "dose_amount": {
+        "name": "Channel {channel} dose amount"
+      },
+      "dose_limit": {
+        "name": "Maximum dose"
+      }
+    },
+    "button": {
+      "dose": {
+        "name": "Channel {channel} dose"
       }
     }
   }

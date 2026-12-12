@@ -25,6 +25,10 @@ Quelle: das Reverse-Engineering im Community-Projekt `TheMicDiet/chihiros-led-co
 
 Die App-Verbindung beginnt zusätzlich mit einem Befehl, der die Uhrzeit setzt (Befehl `0x5A`, Modus 9). Den sendet diese Integration bewusst nicht.
 
+## Handdosierung (einziger schreibender Befehl)
+
+Befehl `0xA5`, Modus `0x1B`, Parameter `Kanal (0-3) | 0 | 2 | Menge hoch | Menge tief` (0,1 ml). `2` = Zusatzdosis, zählt in Tages- und Gesamtmenge. Beispiel 2,0 ml auf Kanal 1 mit Nummer 6: `A5 01 0A 00 06 1B 00 00 02 00 14 00`. Im Community-Projekt an einer DYDOSE (Firmware 07.25.18) mitgeschnitten.
+
 ## Antwort (Pumpe → App)
 
 `5B 01 0A | Nr hoch | Nr tief | Art | 4 × 16 Bit (hoch, tief) | Prüfbyte` (15 Byte)

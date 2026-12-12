@@ -1,5 +1,12 @@
 # Änderungen
 
+## 0.4.0
+- Die Integration heißt jetzt „Chihiros (inoffiziell)“; bisher werden nur Dosierpumpen unterstützt.
+- Manuelles Dosieren für die DYDOSE (4 Kanäle): Menge eintragen und den Knopf zweimal drücken. Die Mate bleibt nur lesend.
+- Sicherungen: Höchstmenge je Dosis (ab Werk 0 = gesperrt), feste Obergrenze 100 ml, keine Wiederholung nach Funkfehlern, Menge steht danach wieder auf 0.
+- Nach der Dosis wird der Gesamtzähler gelesen; steigt er nicht, erscheint eine Meldung.
+- An echter Pumpe noch nicht geprüft: zuerst mit Wasser in einen Messbecher testen.
+
 ## 0.3.0
 - Restmenge je Kanal: Füllmenge nach dem Nachfüllen eintragen, der Zuwachs der Gesamtmenge wird abgezogen.
 - Reichweite je Kanal in Tagen, aus dem Verbrauch der letzten vollen Tage (höchstens 7).

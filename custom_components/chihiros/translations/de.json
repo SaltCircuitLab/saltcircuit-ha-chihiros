@@ -3,15 +3,15 @@
     "flow_title": "{name}",
     "step": {
       "user": {
-        "title": "Chihiros-Dosierpumpe hinzufügen",
-        "description": "Per Bluetooth gefundene Pumpen, zugeordnet über die Bluetooth-Adresse.",
+        "title": "Chihiros-Gerät hinzufügen",
+        "description": "Per Bluetooth gefundene Geräte, zugeordnet über die Bluetooth-Adresse.",
         "data": {
           "address": "Gerät",
           "name": "Name des Geräts"
         }
       },
       "confirm": {
-        "title": "Chihiros-Dosierpumpe hinzufügen",
+        "title": "Chihiros-Gerät hinzufügen",
         "description": "{name} wurde per Bluetooth gefunden.",
         "data": {
           "name": "Name des Geräts"
@@ -44,6 +44,17 @@
     "number": {
       "remaining": {
         "name": "Kanal {channel} Restmenge"
+      },
+      "dose_amount": {
+        "name": "Kanal {channel} Dosiermenge"
+      },
+      "dose_limit": {
+        "name": "Höchstmenge je Dosis"
+      }
+    },
+    "button": {
+      "dose": {
+        "name": "Kanal {channel} dosieren"
       }
     }
   }

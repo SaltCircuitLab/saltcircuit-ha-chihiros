@@ -1,4 +1,4 @@
-"""Chihiros Dosierpumpe (inoffiziell): lokale Anbindung über Bluetooth, die Pumpe wird nur gelesen."""
+"""Chihiros (inoffiziell): lokale Anbindung über Bluetooth (Zähler lesen, Handdosierung)."""
 from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
@@ -7,7 +7,7 @@ from homeassistant.core import HomeAssistant
 
 from .coordinator import ChihirosCoordinator, store_for
 
-PLATFORMS = [Platform.NUMBER, Platform.SENSOR]
+PLATFORMS = [Platform.BUTTON, Platform.NUMBER, Platform.SENSOR]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

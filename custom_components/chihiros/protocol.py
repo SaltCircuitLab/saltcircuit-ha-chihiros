@@ -1,7 +1,7 @@
 """Chihiros-Dosierpumpe (DYDOSE) über Bluetooth LE: Frames bauen und Antworten lesen.
 
-Nur lesende Abfragen. Es gibt hier bewusst keinen Befehl, der die Pumpe dosieren lässt,
-Zeitpläne schreibt oder die Uhrzeit setzt.
+Lesende Abfragen und als einziger schreibender Befehl die Handdosierung. Es gibt bewusst keinen
+Befehl, der Zeitpläne schreibt, kalibriert, Zähler zurücksetzt oder die Uhrzeit setzt.
 """
 from __future__ import annotations
 
@@ -21,6 +21,10 @@ MODE_QUERY = 4
 ARG_INFO = 1
 ARG_TOTALS = 4
 ARG_TODAY = 5
+MODE_DOSE = 0x1B
+DOSE_EXTRA = 2  # Zusatzdosis: zählt in Tages- und Gesamtmenge
+DOSE_MIN_ML = 0.2
+DOSE_MAX_ML = 100.0  # feste Obergrenze dieser Integration, unabhängig von der eigenen Höchstmenge
 
 NOTIFY_HEADER = 0x5B
 KIND_TOTALS = 0x1E
@@ -73,6 +77,16 @@ def query_totals(msg_id: tuple[int, int]) -> bytes:
 def query_today(msg_id: tuple[int, int]) -> bytes:
     """Heute dosierte Menge je Kanal."""
     return build_frame(CMD_QUERY, MODE_QUERY, msg_id, [ARG_TODAY])
+
+
+def manual_dose(msg_id: tuple[int, int], channel: int, ml: float) -> bytes:
+    """Einmalige Dosis auf einem Kanal (0 bis 3) der DYDOSE, Menge in 0,1 ml."""
+    if channel not in range(CHANNELS):
+        raise ValueError("Kanal muss 0 bis 3 sein")
+    if not DOSE_MIN_ML <= ml <= DOSE_MAX_ML:
+        raise ValueError(f"Menge muss zwischen {DOSE_MIN_ML} und {DOSE_MAX_ML} ml liegen")
+    high, low = divmod(int(round(ml * 10)), 256)
+    return build_frame(CMD_QUERY, MODE_DOSE, msg_id, [channel, 0, DOSE_EXTRA, high, low])
 
 
 @dataclass(frozen=True)
