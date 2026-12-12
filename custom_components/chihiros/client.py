@@ -20,6 +20,8 @@ _LOGGER = logging.getLogger(__name__)
 
 REPLY_WAIT = 3.0  # Sekunden Wartezeit je Antwort
 INFO_WAIT = 1.0
+# Standard-Kennung "Firmware Revision" (Device Information Service), falls die Pumpe sie anbietet
+FIRMWARE_UUID = "00002a26-0000-1000-8000-00805f9b34fb"
 
 
 class ReadError(Exception):
@@ -30,6 +32,7 @@ class ReadError(Exception):
 class PumpData:
     totals_ml: tuple[float, ...] | None
     today_ml: tuple[float, ...] | None
+    firmware: str | None = None
 
 
 def _find_chars(client: BleakClient):
@@ -44,6 +47,17 @@ def _find_chars(client: BleakClient):
     else:
         notify = write
     return write, notify
+
+
+async def _read_firmware(client: BleakClient) -> str | None:
+    char = client.services.get_characteristic(FIRMWARE_UUID)
+    if char is None:
+        return None
+    try:
+        raw = await client.read_gatt_char(char)
+    except (BleakError, TimeoutError):
+        return None
+    return bytes(raw).decode("utf-8", "replace").strip("\x00 ") or None
 
 
 async def read_counters(device: BLEDevice, name: str, channels: int = pr.CHANNELS) -> PumpData:
@@ -65,6 +79,7 @@ async def read_counters(device: BLEDevice, name: str, channels: int = pr.CHANNEL
     except (BleakError, TimeoutError) as err:
         raise ReadError(f"Verbindung fehlgeschlagen: {err}") from err
 
+    firmware = None
     try:
         write, notify = _find_chars(client)
         await client.start_notify(notify, on_data)
@@ -87,6 +102,7 @@ async def read_counters(device: BLEDevice, name: str, channels: int = pr.CHANNEL
                 await asyncio.wait_for(replies[kind].wait(), REPLY_WAIT)
             except TimeoutError:
                 _LOGGER.debug("%s: Keine Antwort auf Abfrage 0x%02x", name, kind)
+        firmware = await _read_firmware(client)
     except (BleakError, TimeoutError) as err:
         raise ReadError(f"Abruf fehlgeschlagen: {err}") from err
     finally:
@@ -97,4 +113,4 @@ async def read_counters(device: BLEDevice, name: str, channels: int = pr.CHANNEL
 
     if not values:
         raise ReadError("Die Pumpe hat nicht geantwortet")
-    return PumpData(values.get(pr.KIND_TOTALS), values.get(pr.KIND_TODAY))
+    return PumpData(values.get(pr.KIND_TOTALS), values.get(pr.KIND_TODAY), firmware)

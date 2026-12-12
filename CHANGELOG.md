@@ -1,5 +1,12 @@
 # Änderungen
 
+## 0.3.0
+- Restmenge je Kanal: Füllmenge nach dem Nachfüllen eintragen, der Zuwachs der Gesamtmenge wird abgezogen.
+- Reichweite je Kanal in Tagen, aus dem Verbrauch der letzten vollen Tage (höchstens 7).
+- Diagnose: Signalstärke, letzter Kontakt; Firmware am Gerät, falls die Pumpe sie über die Standard-Kennung meldet.
+- SaltCircuit-Icon.
+- Weiterhin nur lesend: Es wird nichts an der Pumpe verändert.
+
 ## 0.2.0
 - Zweites Modell: Chihiros Dosing Pump Mate (Bluetooth-Name `DYTDOS…`, 2 Kanäle). Die Kanalzahl wird je Pumpe beim Einrichten aus dem Namen bestimmt; die Mate legt nur die Sensoren für Kanal 1 und 2 an.
 - Bereits eingerichtete DYDOSE-Pumpen bleiben unverändert (4 Kanäle).

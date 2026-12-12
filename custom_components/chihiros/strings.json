@@ -30,6 +30,20 @@
       },
       "total": {
         "name": "Channel {channel} total"
+      },
+      "days_left": {
+        "name": "Channel {channel} days left"
+      },
+      "signal": {
+        "name": "Signal strength"
+      },
+      "last_contact": {
+        "name": "Last contact"
+      }
+    },
+    "number": {
+      "remaining": {
+        "name": "Channel {channel} remaining"
       }
     }
   }

@@ -2,7 +2,7 @@
 
 Zeigt Chihiros-Dosierpumpen in Home Assistant an: DYDOSE (4 Kanäle) und Dosing Pump Mate (`DYTDOS…`, 2 Kanäle). Nur lesend, lokal per Bluetooth LE, ohne Cloud. Inoffiziell und nicht mit Chihiros verbunden.
 
-**Status: 0.2.0, experimentell.** Die DYDOSE-Pumpe läuft an echter Hardware, die Mate ist noch nicht geprüft. Das Protokoll stammt aus dem Reverse-Engineering von [TheMicDiet/chihiros-led-control](https://github.com/TheMicDiet/chihiros-led-control).
+**Status: 0.3.0, experimentell.** DYDOSE und Mate liefern an echter Hardware Werte; bei der Mate ist die Umrechnung noch nicht mit der App verglichen. Das Protokoll stammt aus dem Reverse-Engineering von [TheMicDiet/chihiros-led-control](https://github.com/TheMicDiet/chihiros-led-control).
 
 | Wert | Quelle |
 |---|---|
@@ -10,6 +10,9 @@ Zeigt Chihiros-Dosierpumpen in Home Assistant an: DYDOSE (4 Kanäle) und Dosing 
 | Menge heute je Kanal (ml) | aus App-Mitschnitt, Kanal 3 und 4 unklar |
 
 Steuern ist bewusst nicht eingebaut: kein Dosieren, keine Zeitpläne, keine Uhrzeit setzen. Die Chihiros-App funktioniert parallel weiter, weil die Integration nur alle 5 Minuten kurz verbindet. Ist die App gerade verbunden, fällt ein Abruf aus und die letzten Werte bleiben stehen.
+
+## Restmenge und Reichweite
+Die Pumpe kennt ihre Behälter nicht. Nach dem Nachfüllen die Füllmenge in **Kanal n Restmenge** eintragen (vorher ist sie unbekannt). Home Assistant zieht den Zuwachs der Gesamtmenge ab, alle 5 Minuten. Die **Reichweite** erscheint, sobald ein voller Tag beobachtet wurde, also frühestens am übernächsten Tag. Wird der Zähler in der App zurückgesetzt, zählt die Rechnung ab diesem Stand weiter.
 
 ## Voraussetzung
 Ein Bluetooth-Adapter oder ESPHome-BLE-Proxy von Home Assistant in Reichweite der Pumpe.

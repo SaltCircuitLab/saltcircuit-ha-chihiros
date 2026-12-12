@@ -20,5 +20,6 @@ class ChihirosEntity(CoordinatorEntity[ChihirosCoordinator]):
             connections={(CONNECTION_BLUETOOTH, address)},
             name=coordinator.config_entry.data[CONF_NAME],
             manufacturer="Chihiros",
+            sw_version=coordinator.firmware,
             model=coordinator.config_entry.data.get(CONF_MODEL, "Dosierpumpe (DYDOSE)"),
         )
