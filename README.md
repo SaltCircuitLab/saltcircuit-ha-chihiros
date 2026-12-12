@@ -1,8 +1,8 @@
 # Chihiros Dosierpumpe für Home Assistant (inoffiziell)
 
-Zeigt die Chihiros-Dosierpumpe (DYDOSE, 4 Kanäle) in Home Assistant an. Nur lesend, lokal per Bluetooth LE, ohne Cloud. Inoffiziell und nicht mit Chihiros verbunden.
+Zeigt Chihiros-Dosierpumpen in Home Assistant an: DYDOSE (4 Kanäle) und Dosing Pump Mate (`DYTDOS…`, 2 Kanäle). Nur lesend, lokal per Bluetooth LE, ohne Cloud. Inoffiziell und nicht mit Chihiros verbunden.
 
-**Status: 0.1.0, experimentell, noch nicht an echter Hardware geprüft.** Das Protokoll stammt aus dem Reverse-Engineering von [TheMicDiet/chihiros-led-control](https://github.com/TheMicDiet/chihiros-led-control).
+**Status: 0.2.0, experimentell.** Die DYDOSE-Pumpe läuft an echter Hardware, die Mate ist noch nicht geprüft. Das Protokoll stammt aus dem Reverse-Engineering von [TheMicDiet/chihiros-led-control](https://github.com/TheMicDiet/chihiros-led-control).
 
 | Wert | Quelle |
 |---|---|

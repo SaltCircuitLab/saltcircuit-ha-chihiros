@@ -9,7 +9,6 @@ from homeassistant.components.sensor import (
 from homeassistant.const import UnitOfVolume
 
 from .entity import ChihirosEntity
-from .protocol import CHANNELS
 
 KINDS = ("today", "total")
 
@@ -29,7 +28,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = entry.runtime_data
     async_add_entities(
         ChihirosCounterSensor(coordinator, kind, channel)
-        for channel in range(1, CHANNELS + 1)
+        for channel in range(1, coordinator.channels + 1)
         for kind in KINDS
     )
 

@@ -4,7 +4,7 @@ from homeassistant.const import CONF_NAME
 from homeassistant.helpers.device_registry import CONNECTION_BLUETOOTH, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import CONF_MODEL, DOMAIN
 from .coordinator import ChihirosCoordinator
 
 
@@ -20,5 +20,5 @@ class ChihirosEntity(CoordinatorEntity[ChihirosCoordinator]):
             connections={(CONNECTION_BLUETOOTH, address)},
             name=coordinator.config_entry.data[CONF_NAME],
             manufacturer="Chihiros",
-            model="Dosierpumpe (DYDOSE)",
+            model=coordinator.config_entry.data.get(CONF_MODEL, "Dosierpumpe (DYDOSE)"),
         )

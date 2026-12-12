@@ -5,6 +5,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(__file__))
 import _load  # noqa: E402,F401
 
+from chihiros import const  # noqa: E402
 from chihiros import protocol as pr  # noqa: E402
 
 # Aufgezeichnete Antworten (Chihiros-App-Mitschnitt aus dem Community-Projekt TheMicDiet/chihiros-led-control)
@@ -66,9 +67,28 @@ class ParseTest(unittest.TestCase):
         self.assertIsNone(pr.parse_notification(bytes.fromhex("5b 01 0a 00 01 30") + bytes(9)))
         self.assertIsNone(pr.parse_notification(bytes.fromhex("a5 01 0a 00 01 22") + bytes(9)))
 
+    def test_two_channel_pump_reads_only_its_channels(self):
+        parsed = pr.parse_notification(TOTALS, channels=2)
+        self.assertEqual(parsed.ml, (69.0, 1010.8))
+
+    def test_ignores_short_frames_for_channel_count(self):
+        self.assertIsNone(pr.parse_notification(TOTALS[:11], channels=4))
+        self.assertIsNotNone(pr.parse_notification(TOTALS[:11], channels=2))
+
     def test_ignores_short_frames(self):
         self.assertIsNone(pr.parse_notification(TOTALS[:10]))
         self.assertIsNone(pr.parse_notification(b""))
+
+
+class ModelTest(unittest.TestCase):
+    def test_known_models(self):
+        self.assertEqual(const.model_for("DYDOSEFE0B469BEC3E")[0], 4)
+        self.assertEqual(const.model_for("DYTDOSF72810C0DA48")[0], 2)
+
+    def test_unknown_names(self):
+        self.assertIsNone(const.model_for("Shelly-123"))
+        self.assertIsNone(const.model_for(None))
+        self.assertIsNone(const.model_for(""))
 
 
 if __name__ == "__main__":

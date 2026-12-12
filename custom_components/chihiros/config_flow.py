@@ -7,7 +7,7 @@ from homeassistant.components.bluetooth import BluetoothServiceInfoBleak, async_
 from homeassistant.config_entries import ConfigFlow
 from homeassistant.const import CONF_ADDRESS, CONF_NAME
 
-from .const import DEFAULT_NAME, DOMAIN, NAME_PREFIX
+from .const import CONF_CHANNELS, CONF_MODEL, DEFAULT_NAME, DOMAIN, model_for
 
 
 class ChihirosFlow(ConfigFlow, domain=DOMAIN):
@@ -27,7 +27,7 @@ class ChihirosFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_confirm(self, user_input=None):
         assert self._discovery is not None
         if user_input is not None:
-            return self._create(user_input.get(CONF_NAME, ""))
+            return self._create(self._discovery.name, user_input.get(CONF_NAME, ""))
         return self.async_show_form(
             step_id="confirm",
             data_schema=vol.Schema({vol.Optional(CONF_NAME, default=DEFAULT_NAME): str}),
@@ -39,12 +39,12 @@ class ChihirosFlow(ConfigFlow, domain=DOMAIN):
             address = user_input[CONF_ADDRESS]
             await self.async_set_unique_id(address)
             self._abort_if_unique_id_configured()
-            return self._create(user_input.get(CONF_NAME, ""))
+            return self._create(self._found[address].name, user_input.get(CONF_NAME, ""))
         known = {entry.unique_id for entry in self._async_current_entries()}
         self._found = {
             info.address: info
             for info in async_discovered_service_info(self.hass, connectable=True)
-            if (info.name or "").startswith(NAME_PREFIX) and info.address not in known
+            if model_for(info.name) and info.address not in known
         }
         if not self._found:
             return self.async_abort(reason="no_devices_found")
@@ -59,6 +59,9 @@ class ChihirosFlow(ConfigFlow, domain=DOMAIN):
             ),
         )
 
-    def _create(self, name: str):
+    def _create(self, bluetooth_name: str, name: str):
         name = name.strip() or DEFAULT_NAME
-        return self.async_create_entry(title=name, data={CONF_NAME: name})
+        channels, model = model_for(bluetooth_name)
+        return self.async_create_entry(
+            title=name, data={CONF_NAME: name, CONF_CHANNELS: channels, CONF_MODEL: model}
+        )

@@ -1,4 +1,4 @@
-# Protokoll der Chihiros-Dosierpumpe (DYDOSE, Bluetooth LE)
+# Protokoll der Chihiros-Dosierpumpen (DYDOSE und Mate, Bluetooth LE)
 
 Quelle: das Reverse-Engineering im Community-Projekt `TheMicDiet/chihiros-led-control` (MIT) und dessen Mitschnitte der Chihiros-App. **Nicht** an einer echten Pumpe von diesem Projekt gemessen. Der Code hier ist eigenständig geschrieben.
 
@@ -36,3 +36,12 @@ Die App-Verbindung beginnt zusätzlich mit einem Befehl, der die Uhrzeit setzt (
 
 - Der Mitschnitt der Tagesmenge enthält für Kanal 3 und 4 auffällige Werte. Bei den Gerätemodellen DYDOSE scheint das Prüfbyte der Tagesantwort nur die Bytes 1 bis 10 zu decken. Die Integration prüft das Prüfbyte der Antworten deshalb nicht und zeigt die Tageswerte aller vier Kanäle an. Ob das an einer echten Pumpe stimmt, ist noch zu prüfen (Rohantworten mit `tools/probe.py` oder im Debug-Log).
 - Ob die Pumpe ohne vorherigen Zeitbefehl antwortet, ist ungeprüft.
+
+## Modelle
+
+| Bluetooth-Name beginnt mit | Modell | Kanäle |
+|---|---|---|
+| `DYDOSE` | Dosing Pump (4 Köpfe) | 4 |
+| `DYTDOS` | Dosing Pump Mate (2 Köpfe, Akku) | 2 |
+
+Die Antwort wird je Modell auf die ersten Kanäle gekürzt. Bei der Mate ist offen, ob sie dasselbe Antwortformat liefert wie die DYDOSE (Länge, Prüfbyte); Rohantworten stehen im Debug-Log.

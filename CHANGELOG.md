@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.2.0
+- Zweites Modell: Chihiros Dosing Pump Mate (Bluetooth-Name `DYTDOS…`, 2 Kanäle). Die Kanalzahl wird je Pumpe beim Einrichten aus dem Namen bestimmt; die Mate legt nur die Sensoren für Kanal 1 und 2 an.
+- Bereits eingerichtete DYDOSE-Pumpen bleiben unverändert (4 Kanäle).
+- Die Mate ist an echter Hardware noch nicht geprüft; ihr Akkustand wird nicht gelesen.
+
 ## 0.1.0
 - Erste Version, nur lesend, noch nicht an echter Hardware geprüft.
 - Anbindung per Bluetooth LE über den Bluetooth-Adapter oder die BLE-Proxys von Home Assistant, Auto-Erkennung über den Gerätenamen `DYDOSE*`, Zuordnung über die Bluetooth-Adresse.

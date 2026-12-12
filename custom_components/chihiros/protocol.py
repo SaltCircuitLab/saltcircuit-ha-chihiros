@@ -81,13 +81,13 @@ class Counters:
     ml: tuple[float, ...]
 
 
-def parse_notification(data: bytes | bytearray) -> Counters | None:
+def parse_notification(data: bytes | bytearray, channels: int = CHANNELS) -> Counters | None:
     """Zählerantwort lesen: 0x5B-Kopf, Art in Byte 5, je Kanal 16 Bit in 0,1 ml ab Byte 6."""
-    if len(data) < 6 + 2 * CHANNELS or data[0] != NOTIFY_HEADER:
+    if len(data) < 6 + 2 * channels or data[0] != NOTIFY_HEADER:
         return None
     if data[5] not in (KIND_TOTALS, KIND_TODAY):
         return None
     values = tuple(
-        round(((data[6 + 2 * i] << 8) | data[7 + 2 * i]) / 10, 1) for i in range(CHANNELS)
+        round(((data[6 + 2 * i] << 8) | data[7 + 2 * i]) / 10, 1) for i in range(channels)
     )
     return Counters(data[5], values)

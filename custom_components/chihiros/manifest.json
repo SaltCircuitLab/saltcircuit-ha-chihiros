@@ -5,6 +5,10 @@
     {
       "local_name": "DYDOSE*",
       "connectable": true
+    },
+    {
+      "local_name": "DYTDOS*",
+      "connectable": true
     }
   ],
   "codeowners": [
@@ -22,5 +26,5 @@
     "custom_components.chihiros"
   ],
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

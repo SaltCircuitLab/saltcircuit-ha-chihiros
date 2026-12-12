@@ -46,14 +46,14 @@ def _find_chars(client: BleakClient):
     return write, notify
 
 
-async def read_counters(device: BLEDevice, name: str) -> PumpData:
+async def read_counters(device: BLEDevice, name: str, channels: int = pr.CHANNELS) -> PumpData:
     """Verbindet, fragt Gesamt- und Tagesmenge ab und trennt wieder."""
     replies: dict[int, asyncio.Event] = {pr.KIND_TOTALS: asyncio.Event(), pr.KIND_TODAY: asyncio.Event()}
     values: dict[int, tuple[float, ...]] = {}
 
     def on_data(_char, data: bytearray) -> None:
         _LOGGER.debug("%s: Antwort %s", name, bytes(data).hex())
-        parsed = pr.parse_notification(data)
+        parsed = pr.parse_notification(data, channels)
         if parsed is not None:
             values[parsed.kind] = parsed.ml
             replies[parsed.kind].set()

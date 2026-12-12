@@ -11,7 +11,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .client import PumpData, ReadError, read_counters
-from .const import DOMAIN
+from .const import CONF_CHANNELS, DEFAULT_CHANNELS, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -23,6 +23,7 @@ class ChihirosCoordinator(DataUpdateCoordinator[PumpData]):
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=UPDATE_INTERVAL)
         self.address: str = entry.unique_id
+        self.channels: int = entry.data.get(CONF_CHANNELS, DEFAULT_CHANNELS)
         self._failures = 0
 
     async def _async_update_data(self) -> PumpData:
@@ -31,7 +32,7 @@ class ChihirosCoordinator(DataUpdateCoordinator[PumpData]):
         try:
             if device is None:
                 raise ReadError("Die Pumpe ist über Bluetooth gerade nicht zu sehen")
-            data = await read_counters(device, name)
+            data = await read_counters(device, name, self.channels)
         except ReadError as err:
             self._failures += 1
             if self.data is not None and self._failures <= TOLERATED_FAILURES:
