@@ -33,7 +33,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
         [
             *(ChihirosCounterSensor(coordinator, kind, channel) for channel in channels for kind in KINDS),
             *(ChihirosDaysLeftSensor(coordinator, channel) for channel in channels),
-            *(ChihirosModeSensor(coordinator, channel) for channel in channels if coordinator.can_dose),
+            *(ChihirosModeSensor(coordinator, channel) for channel in channels),
             ChihirosSignalSensor(coordinator),
             ChihirosLastContactSensor(coordinator),
         ]
@@ -84,7 +84,7 @@ class ChihirosDaysLeftSensor(ChihirosEntity, SensorEntity):
 
 
 class ChihirosModeSensor(ChihirosEntity, SensorEntity):
-    """Betriebsart des Kanals laut Statusmeldung der Pumpe (nur DYDOSE, nur lesend)."""
+    """Betriebsart des Kanals laut Statusmeldung der Pumpe (DYDOSE und Mate, nur lesend)."""
 
     _attr_translation_key = "mode"
     _attr_device_class = SensorDeviceClass.ENUM

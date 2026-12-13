@@ -81,10 +81,9 @@ async def read_counters(device: BLEDevice, name: str, channels: int = pr.CHANNEL
         frame = snapshot.feed(data)
         if frame is not None:
             _LOGGER.debug("%s: Statusmeldung %s", name, frame.hex())
-            if channels == pr.CHANNELS:  # Aufbau nur für die DYDOSE belegt
-                parsed_modes = pr.parse_modes(frame)
-                if parsed_modes is not None:
-                    modes.append(parsed_modes)
+            parsed_modes = pr.parse_modes(frame)  # gleicher Aufbau bei DYDOSE und Mate (Mitschnitt 2026-12-13)
+            if parsed_modes is not None:
+                modes.append(parsed_modes)
             return
         parsed = pr.parse_notification(data, channels)
         if parsed is not None:

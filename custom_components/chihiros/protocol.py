@@ -2,7 +2,7 @@
 
 Lesende Abfragen und als einziger schreibender Befehl die Handdosierung. Es gibt bewusst keinen
 Befehl, der Zeitpläne schreibt, kalibriert, Zähler zurücksetzt oder die Uhrzeit setzt.
-Ab 0.5.0 wird zusätzlich die Statusmeldung der DYDOSE gelesen (Betriebsart je Kanal).
+Ab 0.5.0 wird zusätzlich die Statusmeldung der Pumpen gelesen (Betriebsart je Kanal).
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ DOSE_MAX_ML = 100.0  # feste Obergrenze dieser Integration, unabhängig von der 
 NOTIFY_HEADER = 0x5B
 KIND_TOTALS = 0x1E
 KIND_TODAY = 0x22
-KIND_SNAPSHOT = 0xFE  # 50-Byte-Statusmeldung auf die Geräteinfo (nur DYDOSE, Firmware 07.25.18 belegt)
+KIND_SNAPSHOT = 0xFE  # 50-Byte-Statusmeldung auf die Geräteinfo (DYDOSE und Mate)
 SNAPSHOT_LENGTH = 50
 # Betriebsart je Kanal in der Statusmeldung, Reihenfolge der Firmware (Byte-Offsets 9, 18, 27, 36)
 MODE_OFFSETS = (9, 18, 27, 36)

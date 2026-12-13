@@ -19,10 +19,19 @@ def snapshot(modes=(2, 2, 4, 4)) -> bytes:
     return bytes(data)
 
 
+# Echte Statusmeldungen vom 2026-12-13 (Debug-Log): DYDOSE (auto, auto, single, inactive) und Mate (single, single)
+DYDOSE_REAL = bytes.fromhex("5b08300001fe070c2c0100000000000000320100000000000000360008190000000000000400000000000000000a0a010000")
+MATE_REAL = bytes.fromhex("5b02300001fe070c2b00081e00000000001400082d0000000000140000000000000000000000000000000000000202000000")
+
+
 class ModesTest(unittest.TestCase):
     def test_parse_modes(self):
         self.assertEqual(pr.parse_modes(snapshot((0, 1, 2, 3))), ("single", "auto", "timer", "free"))
         self.assertEqual(pr.parse_modes(snapshot((4, 4, 4, 4))), ("inactive",) * 4)
+
+    def test_real_frames(self):
+        self.assertEqual(pr.parse_modes(DYDOSE_REAL), ("auto", "auto", "single", "inactive"))
+        self.assertEqual(pr.parse_modes(MATE_REAL)[:2], ("single", "single"))
 
     def test_unknown_mode_is_none(self):
         self.assertEqual(pr.parse_modes(snapshot((9, 1, 1, 1)))[0], None)
