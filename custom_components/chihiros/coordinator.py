@@ -46,6 +46,7 @@ class ChihirosCoordinator(DataUpdateCoordinator[PumpData]):
         self.last_contact: datetime | None = None
         self.firmware: str | None = None
         self.control = DoseControl()
+        self.names: dict[str, str] = {}  # eigene Kanalnamen (Index als Text), nur in Home Assistant gespeichert
         self._radio = asyncio.Lock()  # nur eine Verbindung zur Pumpe gleichzeitig
 
     @property
@@ -58,12 +59,15 @@ class ChihirosCoordinator(DataUpdateCoordinator[PumpData]):
         self.tracker = Tracker(stored.get("channels"))
         self.control.limit = stored.get("dose_limit", 0.0)
         self.last_contact = dt_util.parse_datetime(stored.get("last_contact") or "")
+        names = stored.get("names")
+        self.names = {str(k): str(v) for k, v in names.items()} if isinstance(names, dict) else {}
 
     def _data_to_save(self) -> dict:
         return {
             "channels": self.tracker.state,
             "dose_limit": self.control.limit,
             "last_contact": self.last_contact.isoformat() if self.last_contact else None,
+            "names": self.names,
         }
 
     async def async_save(self) -> None:
@@ -77,6 +81,19 @@ class ChihirosCoordinator(DataUpdateCoordinator[PumpData]):
     @callback
     def set_remaining(self, index: int, ml: float) -> None:
         self.tracker.set_remaining(index, ml)
+        self._store.async_delay_save(self._data_to_save, 1)
+        self.async_update_listeners()
+
+    def channel_name(self, index: int) -> str:
+        return self.names.get(str(index), "")
+
+    @callback
+    def set_channel_name(self, index: int, name: str) -> None:
+        name = name.strip()
+        if name:
+            self.names[str(index)] = name
+        else:
+            self.names.pop(str(index), None)
         self._store.async_delay_save(self._data_to_save, 1)
         self.async_update_listeners()
 

@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.6.0
+- Neu: Textfeld „Kanal N Name“ je Kanal (zum Beispiel KH, CA, Jod). Der Name gilt nur in Home Assistant und wird dort gespeichert, die Pumpe kennt keine Kanalnamen.
+- Die Betriebsarten heißen jetzt wie in der Chihiros-App: Einzeldosierung, 24 Stunden, Benutzerdefiniert, Timer. Die Zuordnung von „Benutzerdefiniert“ (frei) und „Timer“ ist nicht an einer Pumpe geprüft.
+
 ## 0.5.1
 - Der Sensor „Kanal N Betriebsart“ gilt jetzt auch für die Mate (2 Kanäle). Ein Mitschnitt der Statusmeldung beider Pumpen zeigt denselben Aufbau.
 

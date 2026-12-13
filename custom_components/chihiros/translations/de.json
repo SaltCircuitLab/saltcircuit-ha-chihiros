@@ -43,10 +43,10 @@
       "mode": {
         "name": "Kanal {channel} Betriebsart",
         "state": {
-          "single": "Einmalig",
-          "auto": "Automatisch (24 h)",
+          "single": "Einzeldosierung",
+          "auto": "24 Stunden",
+          "free": "Benutzerdefiniert",
           "timer": "Timer",
-          "free": "Frei",
           "inactive": "Inaktiv"
         }
       }
@@ -65,6 +65,11 @@
     "button": {
       "dose": {
         "name": "Kanal {channel} dosieren"
+      }
+    },
+    "text": {
+      "channel_name": {
+        "name": "Kanal {channel} Name"
       }
     }
   }

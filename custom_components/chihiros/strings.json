@@ -66,6 +66,11 @@
       "dose": {
         "name": "Channel {channel} dose"
       }
+    },
+    "text": {
+      "channel_name": {
+        "name": "Channel {channel} name"
+      }
     }
   }
 }
