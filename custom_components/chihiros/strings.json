@@ -3,7 +3,7 @@
     "flow_title": "{name}",
     "step": {
       "user": {
-        "title": "Add Chihiros device",
+        "title": "SaltCircuit – Chihiros",
         "description": "Pumps found over Bluetooth, matched by Bluetooth address.",
         "data": {
           "address": "Device",
@@ -11,7 +11,7 @@
         }
       },
       "confirm": {
-        "title": "Add Chihiros device",
+        "title": "SaltCircuit – Chihiros",
         "description": "{name} was found over Bluetooth.",
         "data": {
           "name": "Device name"

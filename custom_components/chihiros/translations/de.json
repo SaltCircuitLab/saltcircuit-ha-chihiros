@@ -3,7 +3,7 @@
     "flow_title": "{name}",
     "step": {
       "user": {
-        "title": "Chihiros-Gerät hinzufügen",
+        "title": "SaltCircuit – Chihiros",
         "description": "Per Bluetooth gefundene Geräte, zugeordnet über die Bluetooth-Adresse.",
         "data": {
           "address": "Gerät",
@@ -11,7 +11,7 @@
         }
       },
       "confirm": {
-        "title": "Chihiros-Gerät hinzufügen",
+        "title": "SaltCircuit – Chihiros",
         "description": "{name} wurde per Bluetooth gefunden.",
         "data": {
           "name": "Name des Geräts"

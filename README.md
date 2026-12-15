@@ -1,6 +1,6 @@
-# Chihiros für Home Assistant (inoffiziell)
+# SaltCircuit – Chihiros für Home Assistant (inoffiziell)
 
-Für Chihiros-Geräte; bisher unterstützt: Dosierpumpen. Zeigt Chihiros-Dosierpumpen in Home Assistant an: DYDOSE (4 Kanäle) und Dosing Pump Mate (`DYTDOS…`, 2 Kanäle). Zähler lesen und bei der DYDOSE von Hand dosieren, lokal per Bluetooth LE, ohne Cloud. Inoffiziell und nicht mit Chihiros verbunden.
+Integration von SaltCircuit für Chihiros-Geräte; bisher unterstützt: Dosierpumpen. Zeigt Chihiros-Dosierpumpen in Home Assistant an: DYDOSE (4 Kanäle) und Dosing Pump Mate (`DYTDOS…`, 2 Kanäle). Zähler lesen und bei der DYDOSE von Hand dosieren, lokal per Bluetooth LE, ohne Cloud. Inoffiziell und nicht mit Chihiros verbunden.
 
 **Status: 0.4.0, experimentell.** DYDOSE und Mate liefern an echter Hardware Werte; bei der Mate ist die Umrechnung noch nicht mit der App verglichen. Das Protokoll stammt aus dem Reverse-Engineering von [TheMicDiet/chihiros-led-control](https://github.com/TheMicDiet/chihiros-led-control).
 
@@ -29,7 +29,7 @@ Ein Bluetooth-Adapter oder ESPHome-BLE-Proxy von Home Assistant in Reichweite de
 1. Einstellungen → Marketplace (bzw. HACS) → Menü → **Benutzerdefiniertes Repository / Add from link**.
 2. `https://github.com/SyfKoJin/saltcircuit-ha-chihiros`, Typ **Integration**.
 3. Herunterladen, Home Assistant neu starten.
-4. Die Pumpe wird bei Bluetooth-Empfang automatisch erkannt. Sonst: Einstellungen → Geräte & Dienste → **Integration hinzufügen** → *Chihiros (inoffiziell)*. Angezeigt werden nur selbst gefundene Pumpen, ohne Adressfeld.
+4. Die Pumpe wird bei Bluetooth-Empfang automatisch erkannt. Sonst: Einstellungen → Geräte & Dienste → **Integration hinzufügen** → *SaltCircuit – Chihiros*. Angezeigt werden nur selbst gefundene Pumpen, ohne Adressfeld.
 
 ## Technik
 Frames und Antworten stehen in [docs/protokoll.md](docs/protokoll.md). Die Tests laufen ohne Home Assistant: `python3 -m unittest discover -s tests`. Rohantworten einer Pumpe vom Rechner aus: `python3 tools/probe.py` (braucht `bleak`).

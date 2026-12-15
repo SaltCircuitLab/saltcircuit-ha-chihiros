@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.6.1
+- Name der Integration: „SaltCircuit – Chihiros (inoffiziell)“ (HACS/Marketplace, Integrationsliste, Dialog, README). Domain `chihiros`, Entity-IDs und Geräte-Hersteller bleiben unverändert.
+
 ## 0.6.0
 - Neu: Textfeld „Kanal N Name“ je Kanal (zum Beispiel KH, CA, Jod). Der Name gilt nur in Home Assistant und wird dort gespeichert, die Pumpe kennt keine Kanalnamen.
 - Die Betriebsarten heißen jetzt wie in der Chihiros-App: Einzeldosierung, 24 Stunden, Benutzerdefiniert, Timer. Die Zuordnung von „Benutzerdefiniert“ (frei) und „Timer“ ist nicht an einer Pumpe geprüft.

@@ -1,4 +1,4 @@
-"""Chihiros (inoffiziell): lokale Anbindung über Bluetooth (Zähler lesen, Handdosierung)."""
+"""SaltCircuit – Chihiros (inoffiziell): lokale Anbindung über Bluetooth (Zähler lesen, Handdosierung)."""
 from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
