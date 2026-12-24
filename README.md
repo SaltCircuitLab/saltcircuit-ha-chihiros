@@ -27,7 +27,7 @@ Ein Bluetooth-Adapter oder ESPHome-BLE-Proxy von Home Assistant in Reichweite de
 
 ## Installation (HACS / Marketplace)
 1. Einstellungen → Marketplace (bzw. HACS) → Menü → **Benutzerdefiniertes Repository / Add from link**.
-2. `https://github.com/SyfKoJin/saltcircuit-ha-chihiros`, Typ **Integration**.
+2. `https://github.com/SaltCircuitLab/saltcircuit-ha-chihiros`, Typ **Integration**.
 3. Herunterladen, Home Assistant neu starten.
 4. Die Pumpe wird bei Bluetooth-Empfang automatisch erkannt. Sonst: Einstellungen → Geräte & Dienste → **Integration hinzufügen** → *SaltCircuit – Chihiros*. Angezeigt werden nur selbst gefundene Pumpen, ohne Adressfeld.
 
