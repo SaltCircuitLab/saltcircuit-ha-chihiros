@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.6.2
+- GitHub-Konto umbenannt von SyfKoJin in SaltCircuitLab. Links, README und Lizenz zeigen auf die neue Adresse.
+- Keine Änderung an der Funktion.
+
 ## 0.6.1
 - Name der Integration: „SaltCircuit – Chihiros (inoffiziell)“ (HACS/Marketplace, Integrationsliste, Dialog, README). Domain `chihiros`, Entity-IDs und Geräte-Hersteller bleiben unverändert.
 
